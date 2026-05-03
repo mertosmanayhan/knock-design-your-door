@@ -1,0 +1,79 @@
+<div class="experience-page">
+
+  <!-- Hidden audio element — plays AI-generated baglama -->
+  @if (getAudioSrc()) {
+    <audio
+      #audioEl
+      [src]="getAudioSrc()!"
+      loop
+      (canplaythrough)="onAudioCanPlay()"
+    ></audio>
+  }
+
+  <!-- Back button -->
+  <button class="back-btn" (click)="goBack()" title="Return to the door">
+    ← Return
+  </button>
+
+  <!-- Audio status indicator -->
+  <div class="audio-status" [class.ready]="audioReady()">
+    @if (audioJob()?.status === 'pending' || audioJob()?.status === 'processing') {
+      <div class="audio-pulse">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+      <span class="audio-label">Tuning the bağlama…</span>
+    } @else if (audioReady()) {
+      <button class="mute-btn" (click)="toggleMute()">
+        {{ isMuted() ? '♪ unmute' : '♪ mute' }}
+      </button>
+      <input
+        class="volume-slider"
+        type="range"
+        min="0"
+        max="1"
+        step="0.05"
+        [value]="volume()"
+        (input)="setVolume($event)"
+        title="Volume"
+      />
+    } @else if (audioJob()?.status === 'error') {
+      <span class="audio-label error">Audio pipeline offline</span>
+    }
+  </div>
+
+  <!-- Poem container -->
+  <main class="poem-stage">
+    <div class="glass poem-card">
+
+      <p class="poem-kicker">Dylan heard you.</p>
+
+      <div class="poem-lines" aria-live="polite">
+        @for (line of visibleLines(); track $index) {
+          <p class="poem-line" [style.animation-delay]="'0ms'">
+            {{ line }}
+          </p>
+        }
+        @if (visibleLines().length < (poem()?.lines?.length ?? 0)) {
+          <span class="cursor">|</span>
+        }
+      </div>
+
+      @if (allLinesVisible()) {
+        <div class="poem-footer" aria-label="Poem footer">
+          <span class="footer-mark">✦</span>
+          <p class="footer-context">
+            Written in the spirit of 1973 —<br>
+            <em>Pat Garrett &amp; Billy the Kid</em>, the Vietnam winter, the road not taken home.
+          </p>
+        </div>
+      }
+
+    </div>
+  </main>
+
+  <!-- Year watermark -->
+  <div class="watermark" aria-hidden="true">1973</div>
+
+</div>

@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400&display=swap');
+
+// ── 1973 Colour Palette ────────────────────────────────────────────────────────
+:root {
+  --c-dust:      #1a1209;
+  --c-amber:     #c8922a;
+  --c-rust:      #8b3a2a;
+  --c-fog:       rgba(200, 180, 140, 0.08);
+  --c-glass-bg:  rgba(255, 245, 220, 0.07);
+  --c-glass-border: rgba(200, 146, 42, 0.25);
+  --c-text:      #e8dcc8;
+  --c-text-dim:  rgba(232, 220, 200, 0.5);
+  --c-white:     #fff8ef;
+
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans:  'Inter', system-ui, sans-serif;
+
+  --radius-glass: 20px;
+  --blur-glass:   18px;
+}
+
+// ── Reset ──────────────────────────────────────────────────────────────────────
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background-color: var(--c-dust);
+  color: var(--c-text);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+// ── Animated Gradient Background ──────────────────────────────────────────────
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 80%, rgba(139, 58, 42, 0.35) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 80% 20%, rgba(200, 146, 42, 0.20) 0%, transparent 55%),
+    radial-gradient(ellipse 100% 100% at 50% 50%, rgba(26, 18, 9, 1) 0%, #0d0906 100%);
+  animation: bgPulse 12s ease-in-out infinite alternate;
+}
+
+@keyframes bgPulse {
+  0%   { filter: brightness(1); }
+  100% { filter: brightness(1.15); }
+}
+
+// ── Glassmorphism Utility ──────────────────────────────────────────────────────
+.glass {
+  background: var(--c-glass-bg);
+  border: 1px solid var(--c-glass-border);
+  border-radius: var(--radius-glass);
+  backdrop-filter: blur(var(--blur-glass)) saturate(1.4);
+  -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(1.4);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 245, 220, 0.1);
+}
+
+// ── Typography ─────────────────────────────────────────────────────────────────
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  color: var(--c-white);
+  letter-spacing: 0.02em;
+}
+
+p { line-height: 1.8; }
+
+textarea {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--c-text);
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: none;
+  width: 100%;
+}
+
+// ── Scrollbar ──────────────────────────────────────────────────────────────────
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--c-glass-border); border-radius: 2px; }
+
+// ── Film Grain Overlay ─────────────────────────────────────────────────────────
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}

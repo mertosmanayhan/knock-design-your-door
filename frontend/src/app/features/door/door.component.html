@@ -1,0 +1,78 @@
+<div class="door-page">
+
+  <!-- Ambient dust particles -->
+  <div class="particles">
+    @for (p of [1,2,3,4,5,6,7,8]; track p) {
+      <span [class]="'particle p' + p"></span>
+    }
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <span class="year-badge">1973</span>
+    <h1 class="site-title">KNOCK</h1>
+    <p class="site-subtitle">Design Your Door</p>
+  </header>
+
+  <!-- Main Card -->
+  <main class="card-wrapper">
+    <div class="glass door-card">
+
+      <div class="card-inner">
+        <p class="epigraph">
+          "Mama, take this badge off of me<br>
+          I can't use it anymore"
+          <span class="epigraph-credit">— Bob Dylan, 1973</span>
+        </p>
+
+        <div class="divider"></div>
+
+        <h2 class="prompt-label">What have you not been able to say goodbye to?</h2>
+        <p class="prompt-hint">
+          A person. A place. A version of yourself. Write it here — Dylan will hear you.
+        </p>
+
+        <div class="textarea-wrapper" [class.focused]="isLoading()">
+          <textarea
+            [value]="userText()"
+            (input)="onTextChange($any($event.target).value)"
+            placeholder="The night before I left my hometown, I stood at the window and…"
+            rows="5"
+            [disabled]="isLoading()"
+          ></textarea>
+          <div class="char-counter" [class.near-limit]="charCount() > 450">
+            {{ charCount() }} / 500
+          </div>
+        </div>
+
+        @if (errorMsg()) {
+          <p class="error-msg">{{ errorMsg() }}</p>
+        }
+
+        <button
+          class="knock-btn"
+          [class.loading]="isLoading()"
+          [disabled]="!canSubmit()"
+          (click)="knock()"
+        >
+          @if (isLoading()) {
+            <span class="loading-dots">
+              <span></span><span></span><span></span>
+            </span>
+            <span>Opening the door…</span>
+          } @else {
+            <span class="knock-icon">✦</span>
+            <span>Knock</span>
+          }
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>CSE 358 · Introduction to Artificial Intelligence · Spring 2025–2026</p>
+  </footer>
+
+</div>

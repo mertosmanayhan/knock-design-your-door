@@ -1,0 +1,16 @@
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+python-dotenv==1.0.1
+openai==1.51.0
+pydantic==2.8.2
+
+# Audio processing
+audiocraft==1.3.0
+torch>=2.1.0
+torchaudio>=2.1.0
+pydub==0.25.1
+scipy==1.13.1
+
+# Ses dosyası için ffmpeg gereklidir (sistem paketi olarak yükleyin)
+# Windows: choco install ffmpeg
+# Linux:   apt-get install ffmpeg
