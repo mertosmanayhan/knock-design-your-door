@@ -20,9 +20,16 @@
 
 KNOCK is an interactive web experience that transforms personal farewell into poetry and sound.
 A stranger types what they cannot let go of. Bob Dylan — as reconstructed through a large
-language model — hears them. A poem emerges, line by line, in the dark. Beneath it, a bağlama
-improvisation recorded by the artist has been transformed by AI into the foggy, reverb-soaked
-tones of 1973 psychedelic folk rock.
+language model — hears them. A poem emerges, line by line, in the dark.
+
+Beneath it, music plays. That music begins with a human hand on strings.
+
+**Mert Osman Ayhan** is a musician who has played the bağlama since childhood. For this project,
+he recorded an original bağlama improvisation — slow, melancholic, in a minor key — and fed it
+to Suno AI with a carefully crafted prompt: *"1973 psychedelic folk rock, foggy, reverb-heavy,
+cinematic western, instrumental."* The AI did not compose the music. It transformed an existing
+human performance into something new. The melody is human. The production is machine. The soul
+belongs to neither — and both.
 
 The work lives inside the tension between the personal and the universal, the human and the
 machine, the moment of goodbye and the silence that follows it.
@@ -34,7 +41,7 @@ machine, the moment of goodbye and the silence that follows it.
 | # | Technique | Model / Tool | Role |
 |---|-----------|-------------|------|
 | 1 | **Large Language Model (LLM)** | Meta Llama 3.3 70B via Groq API | Generates a Dylan-style poem from the user's farewell text via a historically grounded system prompt |
-| 2 | **Generative Audio / Music Generation** | Suno AI | Artist's original bağlama melody is transformed into a 1973 psychedelic folk rock instrumental piece |
+| 2 | **Generative Audio / Music Generation** | Suno AI | The artist (a bağlama musician) recorded an original improvisation. This human recording was fed into Suno AI as a melody source and transformed into a 1973 psychedelic folk rock instrumental. Human melody + AI production = the ambient soundtrack of the experience. |
 
 These two techniques interact: the poem arrives in ~2 seconds while the AI-generated music plays
 in the background — the stranger reads while the door slowly opens with sound.
