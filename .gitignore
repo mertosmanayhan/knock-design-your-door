@@ -12,8 +12,9 @@ env/
 dist/
 *.egg-info/
 
-# Audio outputs (generated files)
-backend/outputs/
+# Audio outputs (generated files — keep folder, ignore content)
+backend/outputs/*.wav
+backend/outputs/*.mp3
 
 # Node / Angular
 frontend/node_modules/

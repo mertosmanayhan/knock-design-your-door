@@ -8,6 +8,14 @@
 
 ---
 
+## Screenshots
+
+| Door Page | Experience Page |
+|---|---|
+| ![Door](screenshots/door.png) | ![Experience](screenshots/experience.png) |
+
+---
+
 ## Artistic Statement
 
 KNOCK is an interactive web experience that transforms personal farewell into poetry and sound.
